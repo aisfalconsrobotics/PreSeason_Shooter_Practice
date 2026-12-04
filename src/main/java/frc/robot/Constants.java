@@ -26,9 +26,9 @@ public final class Constants {
     }
     
     public static final class FeederConstants {
-        //-------- update when we know the motor's ids -------
+        //-------- update when we know the motor's id -------
         public static final int kFeederMotorId = 0;
-        //----------------------------------------------------
+        //---------------------------------------------------
         public static final double kDistanceToFeederVoltageMultiplier = 9.0;
         public static final double kMaxFeederVoltage = 12.0;
     }

@@ -21,7 +21,7 @@ public class FeederSubsystem extends SubsystemBase {
             distance * FeederConstants.kDistanceToFeederVoltageMultiplier,
             -FeederConstants.kMaxFeederVoltage,
             FeederConstants.kMaxFeederVoltage
-        ); 
+        );
         // -----------------------------------------------------
         FeederMotor.setVoltage(targetVoltage);
     }
