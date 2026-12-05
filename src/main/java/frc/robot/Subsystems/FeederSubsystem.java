@@ -7,10 +7,9 @@ import frc.robot.Constants.FeederConstants;
 import edu.wpi.first.math.MathUtil;
 
 public class FeederSubsystem extends SubsystemBase {
-    private final TalonFX FeederMotor;
-
+    private final TalonFX FeederMotor = new TalonFX(FeederConstants.kFeederMotorId);
+    
     public FeederSubsystem() {
-        FeederMotor = new TalonFX(FeederConstants.kFeederMotorId);
     }
 
     public final void feed() {
