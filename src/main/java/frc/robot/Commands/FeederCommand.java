@@ -5,10 +5,9 @@ import frc.robot.Subsystems.FeederSubsystem;
 
 public class FeederCommand extends Command {
     private final FeederSubsystem m_feederSubsystem; // Feedersubsystem
-    private final double m_distance; // distance
-    public FeederCommand(FeederSubsystem feederSubsystem, double distance) {
-        m_feederSubsystem = feederSubsystem;
-        m_distance = distance;
+    
+    public FeederCommand(FeederSubsystem feederSubsystem) {
+        this.m_feederSubsystem = feederSubsystem;
         addRequirements(m_feederSubsystem);
     }
     @Override
@@ -16,8 +15,9 @@ public class FeederCommand extends Command {
     }
     @Override
     public void execute() {
+    
         // send the distance and spin in the speed needed
-        m_feederSubsystem.feed(m_distance);
+        m_feederSubsystem.feed();
     }
     @Override
     public void end(boolean interrupted) {

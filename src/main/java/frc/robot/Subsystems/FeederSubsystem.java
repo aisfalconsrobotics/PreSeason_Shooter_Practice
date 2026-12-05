@@ -13,12 +13,12 @@ public class FeederSubsystem extends SubsystemBase {
         FeederMotor = new TalonFX(FeederConstants.kFeederMotorId);
     }
 
-    public final void feed(double distance) {
+    public final void feed() {
         // ----------- mathutill.clamp(value,min,max) ----------
         // gets the distance*(DistanceToFeederVoltage)
         // also sets the max at 12V and the min -12V
         double targetVoltage = MathUtil.clamp(
-            distance * FeederConstants.kDistanceToFeederVoltageMultiplier,
+             FeederConstants.kFeederSpeed,
             -FeederConstants.kMaxFeederVoltage,
             FeederConstants.kMaxFeederVoltage
         );
