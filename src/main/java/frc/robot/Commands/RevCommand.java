@@ -1,25 +1,29 @@
 package frc.robot.Commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
-// import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Subsystems.ShooterSubsystem;
 
-public class RevCommand extends Command{
-   
-    private final ShooterSubsystem m_shooterSubsystem;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-    public RevCommand() {
-       this.m_shooterSubsystem = m_shooterSubsystem;
-       addRequirements(m_shooterSubsystem);
+
+public class RevCommand extends Command {
+   
+    private final ShooterSubsystem m_shooter;
+
+    public RevCommand(ShooterSubsystem m_shooter){ 
+       this.m_shooter = m_shooter;
+       addRequirements(m_shooter);
     }
-    public void initialize(){}
+    public void initialize(){
+
+    }
 
     public void execute(){
-        m_shooterSubsystem.setSpeed(1.0);
+        m_shooter.setSpeed();
     }
 
     public void end(boolean interrupted){
-        m_shooterSubsystem.setSpeed(0.0);
+        m_shooter.setSpeed();
     }
 
     public boolean isFinished(){

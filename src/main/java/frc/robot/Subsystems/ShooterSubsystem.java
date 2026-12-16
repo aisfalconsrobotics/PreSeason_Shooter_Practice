@@ -3,9 +3,9 @@ package frc.robot.Subsystems;
 import com.ctre.phoenix6.hardware.TalonFX;
 import frc.robot.Constants.ShooterConstants;
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-
-public class ShooterSubsystem {
+public class ShooterSubsystem extends SubsystemBase{
 
     private final TalonFX shooterMotor = new TalonFX(1); 
 

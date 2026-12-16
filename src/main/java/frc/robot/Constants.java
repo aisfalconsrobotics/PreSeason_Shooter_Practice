@@ -17,7 +17,13 @@ public final class Constants {
         public static double lnchAngle = Math.toRadians(50);
         public static double lnchHeight = 1.5;
         public static final double tarDistanceM = 1.8;
-        public static final double ballSpeedPerRadPer = 0.3;
+        public static final double SpeedPerRadPer = 0.3;
+        // Interpolation constants
+        public static final double coeffSquare = 30.95238;
+        public static final double coeffOne = 301.66667;
+        public static final double coeffZero = 982.85714;
+        public static final double equation = coeffSquare * Math.pow(tarDistanceM, 2) + coeffOne * tarDistanceM + coeffZero;
+        
         // Converting RPM to radians 
         public static final double RPMToRadPerSec = 2 * Math.PI / 60; 
         // 2pi means the circumference and 60 means the second per minute
