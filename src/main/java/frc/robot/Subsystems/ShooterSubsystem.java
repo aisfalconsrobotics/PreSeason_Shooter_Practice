@@ -11,14 +11,9 @@ import frc.robot.Constants;
 public class ShooterSubsystem extends SubsystemBase {
 
     // declair motors and encoder
-    TalonFX leftShooterMotor = new TalonFX(Constants.ShooterConstants.kLeftShooterMotorId);
-    TalonFX rightShooterMotor = new TalonFX(Constants.ShooterConstants.kRightShooterMotorId);
-    TalonFX hoodMotor = new TalonFX(Constants.ShooterConstants.kHoodMotorId);
-    private final PIDController hoodPID = new PIDController(Constants.ShooterConstants.kHoodP, Constants.ShooterConstants.kHoodI, Constants.ShooterConstants.kHoodD);
-
-     private final DutyCycleEncoder hoodEncoder = new DutyCycleEncoder(Constants.ShooterConstants.kHoodEncoderId);
+    ShooterIO io = new ShooterIO();
     
-    public ShooterSubsystem(){
+    public ShooterSubsystem(ShooterIO io){
     }
 
     //method that takes the distance in meters and calculates the target angle of the hood
@@ -30,19 +25,12 @@ public class ShooterSubsystem extends SubsystemBase {
 
     //method that will set the angle depending on the distince form the target
     public void setAngle(double distance){
-        double targetAngle = getTargetAngle(distance);
-        double output = hoodPID.calculate(getAngle(),targetAngle);
-        hoodMotor.setVoltage(output);
+        io.setAngle(distance);
     }
 
     // method that will read the encoder to tell what angle the hood of the shoter is at
     public double getAngle(){
-        return hoodEncoder.get()*360.0;
+        io.getAngle();
     }
-
-
-
-
-
 
 }   
