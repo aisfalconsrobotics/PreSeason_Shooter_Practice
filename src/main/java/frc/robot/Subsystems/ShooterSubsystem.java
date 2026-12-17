@@ -12,6 +12,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
     // declair motors and encoder
     ShooterIO io = new ShooterIO();
+    shooterIOInputsautologged inputs = new shooterIOInputsautologged();
     
     public ShooterSubsystem(ShooterIO io){
     }
@@ -31,6 +32,10 @@ public class ShooterSubsystem extends SubsystemBase {
     // method that will read the encoder to tell what angle the hood of the shoter is at
     public double getAngle(){
         io.getAngle();
+    }
+
+    public periodic (){
+        IO.updateInputs();
     }
 
 }   
