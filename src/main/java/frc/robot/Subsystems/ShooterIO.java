@@ -1,5 +1,7 @@
 import org.littletonrobotics.junction.AutoLog;
 
+import com.ctre.phoenix6.hardware.TalonFX;
+
 public class ShooterIO {
 
     TalonFX leftShooterMotor = new TalonFX(Constants.ShooterConstants.kLeftShooterMotorId);
@@ -8,6 +10,7 @@ public class ShooterIO {
     private final PIDController hoodPID = new PIDController(Constants.ShooterConstants.kHoodP, Constants.ShooterConstants.kHoodI, Constants.ShooterConstants.kHoodD);
 
      private final DutyCycleEncoder hoodEncoder = new DutyCycleEncoder(Constants.ShooterConstants.kHoodEncoderId);
+     public double hoodVoltage;
 
     public ShooterIO(){
     }
@@ -20,13 +23,16 @@ public class ShooterIO {
     }
 
     public void updateInputs (shooterIOInputs inputs){
-      
+      inputs.actualHoodVoltage = hoodMotor.getMotorVoltage();
+      inputs.givenHoodVoltage = hoodVoltage;
+      inputs.hoodAngle = hoodPID.get();
     }
 
 
      public void setAngle(double distance){
         double targetAngle = getTargetAngle(distance);
         double output = hoodPID.calculate(getAngle(),targetAngle);
+         hoodVoltage = output;
         hoodMotor.setVoltage(output);
      }
 
