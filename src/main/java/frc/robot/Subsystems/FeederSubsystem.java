@@ -1,15 +1,24 @@
 package frc.robot.Subsystems;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.FeederConstants;
 import edu.wpi.first.math.MathUtil;
+import org.littletonrobotics.junction.Logger;
+
 
 public class FeederSubsystem extends SubsystemBase {
-    private final TalonFX FeederMotor = new TalonFX(FeederConstants.kFeederMotorId);
-    
-    public FeederSubsystem() {
+    private final FeederIO io;
+    private final FeederIOInputsAutoLogged inputs = new FeederIOInputsAutoLogged();
+
+
+    public FeederSubsystem(FeederIO io) {
+        this.io = io;
+    }
+
+    @Override
+    public void periodic() {
+        io.updateInputs(inputs);
+        Logger.processInputs("Feeder", inputs);
     }
 
     public final void feed() {
@@ -21,12 +30,16 @@ public class FeederSubsystem extends SubsystemBase {
             -FeederConstants.kMaxFeederVoltage,
             FeederConstants.kMaxFeederVoltage
         );
+        Logger.recordOutput("Feeder/TargetVoltage", targetVoltage);
+        io.setVoltage(targetVoltage);
         // -----------------------------------------------------
-        FeederMotor.setVoltage(targetVoltage);
+
+
     }
 
     public final void stop() {
-        FeederMotor.setVoltage(0.0);
+        Logger.recordOutput("Feeder/TargetVoltage", 0.0);
+        io.setVoltage(0.0);
     }
 
 }
