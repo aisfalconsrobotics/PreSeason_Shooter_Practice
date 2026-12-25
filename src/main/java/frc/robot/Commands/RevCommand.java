@@ -21,11 +21,11 @@ public class RevCommand extends Command {
     }
 
     public void execute(){
-        m_shooter.setSpeed(ShooterConstants.tarDistanceM);
+        m_shooter.setSpeed(1.0);
     }
 
     public void end(boolean interrupted){
-        m_shooter.setSpeed(ShooterConstants.tarDistanceM);
+        m_shooter.setSpeed(0.0);
     }
 
     public boolean isFinished(){

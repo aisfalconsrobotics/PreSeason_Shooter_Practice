@@ -22,7 +22,7 @@ public final class Constants {
         public static final double coeffSquare = 30.95238;
         public static final double coeffOne = 301.66667;
         public static final double coeffZero = 982.85714;
-        public static final double equation = coeffSquare * Math.pow(tarDistanceM, 2) + coeffOne * tarDistanceM + coeffZero;
+        public static final double rpmEquation = coeffSquare * Math.pow(tarDistanceM, 2) + coeffOne * tarDistanceM + coeffZero;
         
         // Converting RPM to radians 
         public static final double RPMToRadPerSec = 2 * Math.PI / 60; 
