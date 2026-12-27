@@ -21,7 +21,7 @@ public class ShooterSubsystem extends SubsystemBase{
     @Override
     public void periodic() {
         io.updateInputs(inputs);
-        Logger.processInputs("Shooter",(LoggableInputs) inputs);
+        // Logger.processInputs("Shooter",(LoggableInputs) inputs);
     }
     public ShooterSubsystem(ShooterSubsystemIO io) {
         this.io = io;
@@ -41,8 +41,10 @@ public class ShooterSubsystem extends SubsystemBase{
     rpm = (double)rpm;
     return rpm;
     }
-    // public void setSpeed(double distance) {
-    //     io.set(calRPM(distance));
-    // }
+    
+    
+    public void setSpeed(double distance) {
+        io.speedSetter(distance);
+    }
     
 }

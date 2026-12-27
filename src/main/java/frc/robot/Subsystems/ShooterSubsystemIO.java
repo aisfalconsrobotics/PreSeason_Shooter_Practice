@@ -15,9 +15,11 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.wpilibj.Encoder;
+// import edu.wpi.first.units.measure.AngularVelocity;
+// import edu.wpi.first.units.measure.Current;
+// import edu.wpi.first.wpilibj.Encoder;
+// edu.wpi.first.math.controller.PIDController;
+
 
 // import edu.wpi.first.math.MathUtil;
 // import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -26,8 +28,9 @@ import edu.wpi.first.wpilibj.Encoder;
 public class ShooterSubsystemIO {
     private final TalonFX s_motor = new TalonFX(67);
     PIDController pid = new PIDController(ShooterConstants.kShooterP, ShooterConstants.kShooterI, ShooterConstants.kShooterD);
-    // StatusSignal<AngularVelocity> currentShootRPM = s_motor.getVelocity();
-    Encoder encoder = new Encoder(0,1);     // port numbers from roboRIO
+    
+    // // StatusSignal<AngularVelocity> currentShootRPM = s_motor.getVelocity();
+    // Encoder encoder = new Encoder(0,1);     // port numbers from roboRIO
     public ShooterSubsystemIO() 
     {
         TalonFXConfiguration shooterConfig = new TalonFXConfiguration();
@@ -40,33 +43,36 @@ public class ShooterSubsystemIO {
         s_motor.getConfigurator().apply(shooterConfig);
     }
 
+
     @AutoLog
     public static class ShooterSubsystemIOInputs 
     {
         public double velocity = 0.0;
-        // public double Kp = ShooterConstants.kShooterP;
-        // public double Ki = ShooterConstants.kShooterI;
-        // public double Kd = ShooterConstants.kShooterD;
+        public double Kp = ShooterConstants.kShooterP;
+        public double Ki = ShooterConstants.kShooterI;
+        public double Kd = ShooterConstants.kShooterD;
+        
     }
         
     public void updateInputs(ShooterSubsystemIOInputs inputs) {
-        // inputs.velocity = s_motor.
+        inputs.velocity = pid.calculate(getSpeed(), ShooterSubsystem.calRPM(ShooterConstants.tarDistanceM));
     }
+            
     public void stop()
     {
         s_motor.stopMotor();
     }
-
-
-    public  double getSpeed() 
+    public double getSpeed() 
     {
         return s_motor.getVelocity().getValueAsDouble() * 60.0;      // It is required to multiplu by 60.0 because it converts from rps to rpm
                                                                      // ; as all the other methods are in rpm.
-    }        
-    public void setSpeed(double distance) 
-    {
+    } 
+    public void speedSetter(double distance) {
         s_motor.set(ShooterSubsystem.calRPM(distance));
-    }                                                
+    }
+
+           
+                                                    
     
     
     }
