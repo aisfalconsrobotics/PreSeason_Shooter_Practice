@@ -28,20 +28,24 @@ public final class Constants {
         public static final double RPMToRadPerSec = 2 * Math.PI / 60; 
         // 2pi means the circumference and 60 means the second per minute
         public static final double gravity = 9.81;
+        
+        // IndexerIO now
+        public static final double supplyLimit = 0.0;
 
-        public static final double kV = 12.0 / (6000*2*Math.PI/60);
-        public static final double kS = 0.15;
-        public static final double gravA = 9.81;
+        // public static final double kV = 12.0 / (6000*2*Math.PI/60);
+        // public static final double kS = 0.15;
+        // public static final double gravA = 9.81;
 
         //----- PID constants ------
-        public static final double kShooterP = 0.0;
-        public static final double kShooterI = 0.0;
-        public static final double kShooterD = 0.0;
-        public static final double kShooterV = 0.0;
+        public static  double kShooterP = 15.3;
+        public static  double kShooterI = 0.75;
+        public static  double kShooterD = 6.1;
+        public static  double kShooterV = 0.0;
 
         public static final double kHoodP = 0.0;
         public static final double kHoodI = 0.0;
         public static final double kHoodD = 0.0;
+
         //--------------------------
 
         
