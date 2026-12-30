@@ -9,6 +9,7 @@ import frc.robot.Constants.ShooterConstants;
 import edu.wpi.first.math.controller.PIDController;
 import com.ctre.phoenix6.StatusSignal;
 
+// import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Temperature;
 
 
@@ -16,7 +17,8 @@ public class ShooterSubsystemIO {
     private final TalonFX s1_motor = new TalonFX(23);
     private final TalonFX s2_motor = new TalonFX(24);
     PIDController pid = new PIDController(ShooterConstants.kShooterP, ShooterConstants.kShooterI, ShooterConstants.kShooterD);
-    
+    // StatusSignal<AngularVelocity> velocity = new StatusSignal<>(null, null, null);
+
     StatusSignal<Temperature> currentTemp1 = s1_motor.getDeviceTemp();
     StatusSignal<Temperature> currentTemp2 = s2_motor.getDeviceTemp();
     public ShooterSubsystemIO() 
@@ -42,8 +44,8 @@ public class ShooterSubsystemIO {
     }
         
     public void updateInputs(ShooterSubsystemIOInputs inputs) {
-        inputs.velocityM1 = pid.calculate(getSpeedOne(), ShooterSubsystem.calRPMOne(ShooterConstants.tarDistanceM));
-        inputs.velocityM2 = pid.calculate(getSpeedTwo(), ShooterSubsystem.calRPMOne(ShooterConstants.tarDistanceM));
+        inputs.velocityM1 = pid.calculate(getSpeedOne(), ShooterSubsystem.calRPM(ShooterConstants.tarDistanceM));
+        inputs.velocityM2 = pid.calculate(getSpeedTwo(), ShooterSubsystem.calRPM(ShooterConstants.tarDistanceM));
         inputs.currentTemp1 = currentTemp1.getValueAsDouble();
         inputs.currentTemp2 = currentTemp2.getValueAsDouble();
     }
@@ -71,18 +73,13 @@ public class ShooterSubsystemIO {
     public double getSpeedOne() 
     {
         return s1_motor.getVelocity().getValueAsDouble() * 60.0;      // It is required to multiplu by 60.0 because it converts from rps to rpm
-                                                                     // ; as all the other methods are in rpm.
     }
-    public double getSpeedTwo() 
-    {
-        return s2_motor.getVelocity().getValueAsDouble() * 60.0;      // It is required to multiplu by 60.0 because it converts from rps to rpm
-                                                                     // ; as all the other methods are in rpm.
-    } 
-    public void speedSetterOne(double distance) {
-        s1_motor.set(ShooterSubsystem.calRPMOne(distance));
+    public double getSpeedTwo() {
+        return s2_motor.getVelocity().getValueAsDouble() * 60.0;
     }
-    public void speedSetterTwo(double distance) {
-        s2_motor.set(ShooterSubsystem.calRPMTwo(distance));
+    public void speedSetter(double distance) {
+        s1_motor.set(ShooterSubsystem.calRPM(distance));
+        s2_motor.set(ShooterSubsystem.calRPM(distance));
     }
     
     }

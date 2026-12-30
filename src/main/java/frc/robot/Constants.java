@@ -9,8 +9,7 @@ public final class Constants {
         public static final int kRightShooterMotorId = 0;
         public static final int kHoodMotorId = 0;
         public static final int kHoodEncoderId = 0;
-        //----------------------------------------------------
-        
+        //---------------------------------------------------- 
         // To use get set and getSpeed
         public static final double GearRatio = 1.0;
         public static final double tarDistanceM = 1.8;
@@ -19,7 +18,7 @@ public final class Constants {
         public static final double coeffSquare = 30.95238;
         public static final double coeffOne = 301.66667;
         public static final double coeffZero = 982.85714;
-        public static final double rpmEquation = coeffSquare * Math.pow(tarDistanceM, 2) + coeffOne * tarDistanceM + coeffZero;
+       
         
         // Converting RPM to radians 
         

@@ -16,26 +16,21 @@ public class ShooterSubsystem extends SubsystemBase{
     public ShooterSubsystem(ShooterSubsystemIO io) {
         this.io = io;
     }
-
-    public static double calRPMOne(double distance) {
-    double rpm1 = ShooterConstants.rpmEquation; // RPM
-    // deleted the previous code segment with calculations inside if-else
-    rpm1 = (double)rpm1;
-    return rpm1;
+    public static double calRPM(double distance) {
+        return ShooterConstants.coeffSquare * Math.pow(distance, 2) + ShooterConstants.coeffOne * distance + ShooterConstants.coeffZero;
     }
-    public static double calRPMTwo(double distance) {
-    double rpm2 = ShooterConstants.rpmEquation; // RPM
-    // deleted the previous code segment with calculations inside if-else
-    rpm2 = (double)rpm2;
-    return rpm2;
-    }
+    // public static double calRPMTwo(double distance) {
+    // double rpm2 = ShooterConstants.rpmEquation; // RPM
+    // // deleted the previous code segment with calculations inside if-else
+    // rpm2 = (double)rpm2;
+    // return rpm2;
+    // }
     
     
-    public void setSpeedOne(double distance) {
-        io.speedSetterOne(distance);
+    public void setSpeed(double distance) {
+        io.speedSetter(distance);
     }
-    public void setSpeedTwo(double distance) {
-        io.speedSetterTwo(distance);
-    }
+    // public void getSpeedShooter(){}
+    // 
     
 }

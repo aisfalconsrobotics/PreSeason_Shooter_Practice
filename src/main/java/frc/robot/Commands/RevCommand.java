@@ -16,18 +16,17 @@ public class RevCommand extends Command {
        addRequirements(m_shooter);
     }
     public void initialize(){
-        m_shooter.setSpeedOne(1.0);
-        m_shooter.setSpeedTwo(1.0);
+        m_shooter.setSpeed(1.0);
+
     }
 
     public void execute(){
-       m_shooter.setSpeedOne(1.0);
-       m_shooter.setSpeedTwo(1.0);
+       m_shooter.setSpeed(1.0);
+      
     }
 
     public void end(boolean interrupted){
-       m_shooter.setSpeedOne(0.0);
-       m_shooter.setSpeedTwo(0.0);
+       m_shooter.setSpeed(0.0);
     }
 
     public boolean isFinished(){
