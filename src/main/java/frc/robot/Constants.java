@@ -26,10 +26,11 @@ public final class Constants {
         public static final double supplyLimit = 0.0;
 
         //----- PID constants ------
-        public static  double kShooterP = 15.3;
-        public static  double kShooterI = 0.75;
-        public static  double kShooterD = 6.1;
-        public static  double kShooterV = 0.0;
+        public static double kShooterP = 15.3;
+        public static double kShooterI = 0.75;
+        public static double kShooterD = 6.1;
+        public static double kShooterV = 3.2;
+        public static double kShooterS = 2.5;
 
         public static final double kHoodP = 0.0;
         public static final double kHoodI = 0.0;

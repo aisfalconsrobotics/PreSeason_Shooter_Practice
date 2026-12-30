@@ -8,6 +8,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import frc.robot.Constants.ShooterConstants;
 import edu.wpi.first.math.controller.PIDController;
 import com.ctre.phoenix6.StatusSignal;
+import com.ctre.phoenix6.configs.Slot0Configs;
 
 // import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Temperature;
@@ -18,17 +19,24 @@ public class ShooterSubsystemIO {
     private final TalonFX s2_motor = new TalonFX(24);
     PIDController pid = new PIDController(ShooterConstants.kShooterP, ShooterConstants.kShooterI, ShooterConstants.kShooterD);
     // StatusSignal<AngularVelocity> velocity = new StatusSignal<>(null, null, null);
+    Slot0Configs slot0 = new Slot0Configs();
 
     StatusSignal<Temperature> currentTemp1 = s1_motor.getDeviceTemp();
     StatusSignal<Temperature> currentTemp2 = s2_motor.getDeviceTemp();
+
     public ShooterSubsystemIO() 
     {
         TalonFXConfiguration shooterConfig = new TalonFXConfiguration();
         shooterConfig.Feedback.SensorToMechanismRatio = ShooterConstants.GearRatio;  // Ensuring the motor velocity 
         shooterConfig.CurrentLimits.SupplyCurrentLimit = ShooterConstants.supplyLimit;
         shooterConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+        slot0.withKS(0.5).withKP(0.5).withKV(0.5).withKP(0.5)
+        .withKD(0.5);
         
+
+
         s1_motor.getConfigurator().apply(shooterConfig);
+        s2_motor.getConfigurator().apply(shooterConfig);
     }
 
 
