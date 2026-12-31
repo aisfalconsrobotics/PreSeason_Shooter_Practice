@@ -30,8 +30,7 @@ public class ShooterSubsystemIO {
         shooterConfig.Feedback.SensorToMechanismRatio = ShooterConstants.GearRatio;  // Ensuring the motor velocity 
         shooterConfig.CurrentLimits.SupplyCurrentLimit = ShooterConstants.supplyLimit;
         shooterConfig.CurrentLimits.StatorCurrentLimitEnable = true;
-        slot0.withKS(0.5).withKP(0.5).withKV(0.5).withKP(0.5)
-        .withKD(0.5);
+        slot0.withKS(0.5).withKP(0.5).withKV(0.5).withKD(0.5);
         
 
 

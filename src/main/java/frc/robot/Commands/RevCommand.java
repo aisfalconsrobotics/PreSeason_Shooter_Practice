@@ -26,7 +26,10 @@ public class RevCommand extends Command {
     }
 
     public void end(boolean interrupted){
-       m_shooter.setSpeed(0.0);
+       if(interrupted) 
+       {
+         m_shooter.setSpeed(0.0);
+       } 
     }
 
     public boolean isFinished(){
